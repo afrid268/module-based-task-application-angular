@@ -1,0 +1,23 @@
+<section id="tasks">
+  <header>
+    <h2>{{ name }}'s Tasks</h2>
+    <menu>
+      <button (click)="onCreateTask()">Add Tasks</button>
+    </menu>
+  </header>
+
+  <ul>
+    @for(task of selectedUserTask; track task.id) {
+    <li>
+      <app-task [_task]="task"/>
+    </li>
+    }
+  </ul>
+
+  @if (showAddModal) {
+  <app-add-tasks
+    [(_showAddModal)]="showAddModal"
+    [_userid]="_userid"
+  />
+  }
+</section>

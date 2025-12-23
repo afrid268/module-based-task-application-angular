@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { DUMMY_USERS } from '../../public/dummy-users';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
+  standalone: false
 })
 export class AppComponent {
-  title = 'first-angular-app';
+  users = DUMMY_USERS;
+  selectedUserId?:string;
+
+  get selectedUser()
+  {
+    return this.users.find((x) => x.id === this.selectedUserId );
+  }
+  
+  onSelectUser(id: string) {
+    this.selectedUserId = id;
+  }
+
 }
